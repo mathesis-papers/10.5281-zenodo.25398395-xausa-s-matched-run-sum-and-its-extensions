@@ -1,0 +1,23 @@
+{
+  "id": "oeis-a386705-equal-binary-run-sum-recurrence",
+  "revision": 2,
+  "problem_ids": [
+    "oeis-a386705-equal-binary-run-sum-recurrence"
+  ],
+  "topic": "OEIS A386705: recurrence for the sum of equal binary run pairs",
+  "title": "Xausa's matched-run sum and its extensions",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We prove the empirical recurrence in Paolo Xausa’s OEIS A386705 (Formula field, revision 16, 3 September 2025). A bivariate generating function counts and sums integers in any base whose nonzero runs consist of the largest digit and whose paired run lengths differ by a fixed amount. The formulas include row sums for A387269 and A387270.",
+  "summary": "The pinned Lean declaration full_claim proves initial values and the recurrence in A386705. The written proofs give the closed form, first-order recurrence, general count and sum series by length and number of pairs, unequal-run row sums, and the termwise bitwise map. Finite checks compare literal digit enumeration with coefficients in bases 2, 3, and 4 and compare A386705 with all 22 listed terms.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/5e018914728cd616ad34c76bece23221af5c7df4/D5/S1/Digit/EqualBinaryRunBridge.lean"
+}

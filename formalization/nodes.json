@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:oeis-a386705-equal-binary-run-sum-recurrence:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "5e018914728cd616ad34c76bece23221af5c7df4",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/5e018914728cd616ad34c76bece23221af5c7df4/D5/S1/Digit/EqualBinaryRunBridge.lean"
+      },
+      "lineage": "collected:oeis-a386705-equal-binary-run-sum-recurrence:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a386705-equal-binary-run-sum-recurrence",
+      "scope": "in_scope",
+      "statement": "For $n\\ge1$ there are $2^{n-1}$ such integers. Their sums satisfy\n\\begin{align}\n A(z):=\\sum_{n\\ge0}a_nz^n &= \\frac{2z(1-z)}{(1-2z)^2(1-8z)},\n \\\\\n a_n &= \\frac{7\\cdot8^n-(7+3n)2^n}{18}.\n\\end{align}\nIn particular $a_1=2$, $a_2=22$, $a_3=192$, and for all $n\\ge4$,\n\\[\n a_n=12a_{n-1}-36a_{n-2}+32a_{n-3}.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Xausa's matched-run sum and its extensions",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a386705-equal-binary-run-sum-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:oeis-a386705-equal-binary-run-sum-recurrence:2:s2",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "5e018914728cd616ad34c76bece23221af5c7df4",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/5e018914728cd616ad34c76bece23221af5c7df4/D5/S1/Digit/EqualBinaryRunBridge.lean"
+      },
+      "lineage": "collected:oeis-a386705-equal-binary-run-sum-recurrence:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a386705-equal-binary-run-sum-recurrence",
+      "scope": "in_scope",
+      "statement": "Put $d=p+q$ and define\n\\begin{align*}\n B(x)&=\\frac{x^{2+d}}{1-x^2},\\\\\n V(x)&=\\frac{b^{2+d}x^{2+d}}{1-b^2x^2}\n       -\\frac{b^{1+q}x^{2+d}}{1-bx^2}.\n\\end{align*}\nThen\n\\begin{equation}\n C(x,u)=\\frac{1}{1-uB(x)},\\qquad\n S(x,u)=\\frac{uV(x)}{(1-uB(x))(1-uB(bx))}.\n\\end{equation}\nFor $j\\ge1$, set $m=(L-dj)/2$. If $m$ is an integer with $m\\ge j$,\nthen $c_{L,j}=\\binom{m-1}{j-1}$; otherwise $c_{L,j}=0$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Xausa's matched-run sum and its extensions",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a386705-equal-binary-run-sum-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:oeis-a386705-equal-binary-run-sum-recurrence:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "5e018914728cd616ad34c76bece23221af5c7df4",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/5e018914728cd616ad34c76bece23221af5c7df4/D5/S1/Digit/EqualBinaryRunBridge.lean"
+      },
+      "lineage": "collected:oeis-a386705-equal-binary-run-sum-recurrence:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a386705-equal-binary-run-sum-recurrence",
+      "scope": "in_scope",
+      "statement": "Let $S_+(x)$ and $S_-(x)$ be the generating functions of the sums of\nthe length-$L$ rows of OEIS A387269 and A387270, respectively, with\ncoefficient variable $x^L$. Put\n\\[\n D(x)=(1-2x^2)(1-x^2-x^3)(1-4x^2-8x^3).\n\\]\nThen\n\\[\n S_+(x)=\\frac{4x^3(1-x^2)}{D(x)},\\qquad\n S_-(x)=\\frac{2x^3(3-4x^2)(1-x^2)}{D(x)}.\n\\]\nTheir common length-count series, including the empty word, is\n$(1-x^2)/(1-x^2-x^3)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Xausa's matched-run sum and its extensions",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a386705-equal-binary-run-sum-recurrence"
+    }
+  ]
+}

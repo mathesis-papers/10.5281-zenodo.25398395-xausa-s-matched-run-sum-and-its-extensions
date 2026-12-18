@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Xausa's matched-run sum and its extensions},
+  pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={OEIS A386705; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Xausa's matched-run sum and its extensions}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the empirical recurrence in Paolo Xausa's OEIS A386705
+(Formula field, revision 16, 3 September 2025) for sums of binary
+integers with matched runs. We derive a generating function for counts
+and sums of integers in any base whose nonzero runs consist of the
+largest digit and whose paired run lengths differ by a fixed amount.
+The generating function also records the number of run pairs and gives
+row sums for the unequal-run sequences A387269 and A387270.
+\end{abstract}
+
+\section{The recurrence and a closed form}
+The Formula field of A386705 \cite{a386705} proposes a recurrence for
+the sums of the fixed-bit-length rows of A166751 \cite{a166751}.
+The latter entry credits John Tyler Rascoe with identifying the zero-run
+lengths as the parts of a composition (Comments, 5 September 2024).
+We use the first part to account for both the leading pair's place value
+and the contribution of the remaining pairs. The Sequence Machine's
+formula list already records conjectures equivalent to the closed form
+and a first-order inhomogeneous recurrence below \cite{machine,a206374}.
+
+For $n\ge1$, let $a_n$ be the sum of the distinct positive even integers
+whose canonical binary expansion has length $2n$ and in which each
+maximal zero run matches the length of the immediately preceding maximal
+one run. Put $a_0=0$ for the generating function.
+
+\begin{theorem}\label{thm:main}
+For $n\ge1$ there are $2^{n-1}$ such integers. Their sums satisfy
+\begin{align}
+ A(z):=\sum_{n\ge0}a_nz^n &= \frac{2z(1-z)}{(1-2z)^2(1-8z)},
+ \label{eq:series}\\
+ a_n &= \frac{7\cdot8^n-(7+3n)2^n}{18}.\label{eq:closed}
+\end{align}
+In particular $a_1=2$, $a_2=22$, $a_3=192$, and for all $n\ge4$,
+\[
+ a_n=12a_{n-1}-36a_{n-2}+32a_{n-3}.
+\]
+\end{theorem}
+
+\begin{proof}
+The binary word starts in $1$ and ends in $0$. Reading off successive pairs
+of maximal runs gives a unique positive composition $(k_1,\ldots,k_j)$
+of $n$. Conversely, concatenating the words $1^{k_i}0^{k_i}$ gives a
+canonical binary word of length $2n$: each pair ends in $0$ and the next
+starts in $1$, so no runs merge at the joins. This is a bijection, and
+the $n-1$ possible cut positions between units of $n$ give $2^{n-1}$
+compositions.
+
+For a first part $k$ and a tail composition of weight $r$, the word has
+integer value $(4^k-2^k)4^r+v$, where $v$ is the tail's integer value
+(zero for the empty tail). Indeed the first pair has value
+$2^k(2^k-1)$ and the tail shifts it left by $2r$ bits.
+There is one empty tail, so the tail counts are $c_0=1$ and
+$c_r=2^{r-1}$ for $r\ge1$. For each $k\ge1$ and $r\ge0$, summing the
+value over the tails contributes $(4^k-2^k)4^rc_r+a_r$ to $a_{k+r}$.
+Summing this identity in formal power series gives
+\begin{align*}
+ A(z) &= \left(\frac{4z}{1-4z}-\frac{2z}{1-2z}\right)
+             \left(1+\frac{4z}{1-8z}\right)
+             +\frac{z}{1-z}A(z)\\
+      &= \frac{2z}{(1-2z)(1-8z)}+\frac{z}{1-z}A(z),
+\end{align*}
+which yields \eqref{eq:series}. Expanding the denominator gives
+$1-12z+36z^2-32z^3$. Its product with $A(z)$ is $2z-2z^2$;
+the first three coefficients give the stated initial values, and the
+coefficients from degree four give the recurrence. Finally
+\[
+ A(z)=\frac{7}{18(1-8z)}-\frac{2}{9(1-2z)}
+            -\frac{1}{6(1-2z)^2}.
+\]
+Extracting coefficients gives \eqref{eq:closed}.
+\end{proof}
+
+Subtracting eight times \eqref{eq:closed} at $n-1$ from the formula at
+$n$ yields
+\begin{equation}\label{eq:firstorder}
+ a_n=8a_{n-1}+(n+1)2^{n-1}\qquad(n\ge1).
+\end{equation}
+Here \eqref{eq:closed} also holds at $n=0$. Summing the geometric
+progression gives the equivalent formula
+$a_n=2^{n-1}\sum_{j=0}^{n-1}(7\cdot4^j-1)/3$ for $n\ge1$.
+These are the two formulas in \cite{machine} after shifting its
+zero-based index by one.
+
+\section{A generating function for unequal runs}
+Fix an integer base $b\ge2$ and nonnegative integers $p,q$.
+Consider positive integers whose canonical base-$b$ digit words are
+concatenations of pairs
+\[
+ (b-1)^{k+p}0^{k+q},\qquad k\ge1,
+\]
+where exponents on digits denote repetition. All nonzero digits are
+$b-1$. Let $c_{L,j}$ be the number of such integers of length $L$ with
+$j$ pairs and $s_{L,j}$ their sum. Include the empty word with length,
+pair count and value zero, so $c_{0,0}=1$ and $s_{0,0}=0$.
+Define formal power series
+\[
+ C(x,u)=\sum_{L,j\ge0}c_{L,j}x^Lu^j,\qquad
+ S(x,u)=\sum_{L,j\ge0}s_{L,j}x^Lu^j.
+\]
+
+\begin{theorem}\label{thm:general}
+Put $d=p+q$ and define
+\begin{align*}
+ B(x)&=\frac{x^{2+d}}{1-x^2},\\
+ V(x)&=\frac{b^{2+d}x^{2+d}}{1-b^2x^2}
+       -\frac{b^{1+q}x^{2+d}}{1-bx^2}.
+\end{align*}
+Then
+\begin{equation}\label{eq:general}
+ C(x,u)=\frac{1}{1-uB(x)},\qquad
+ S(x,u)=\frac{uV(x)}{(1-uB(x))(1-uB(bx))}.
+\end{equation}
+For $j\ge1$, set $m=(L-dj)/2$. If $m$ is an integer with $m\ge j$,
+then $c_{L,j}=\binom{m-1}{j-1}$; otherwise $c_{L,j}=0$.
+\end{theorem}
+
+\begin{proof}
+The pairs are nonempty and their joins are $0\mid(b-1)$, so their
+length parameters are uniquely determined by the maximal digit runs.
+A pair with parameter $k$ has length $2k+d$ and value
+$b^{2k+d}-b^{k+q}$. Summing $x^{2k+d}$ and
+$(b^{2k+d}-b^{k+q})x^{2k+d}$ over $k\ge1$ gives $B$ and $V$.
+The empty word or a first pair followed by a tail gives
+$C=1+uBC$. If the tail has length $r$ and value $v$, the value of
+the concatenation is the first pair's value times $b^r$, plus $v$.
+Consequently
+\[
+ S(x,u)=uV(x)C(bx,u)+uB(x)S(x,u).
+\]
+Solving proves \eqref{eq:general}. Both denominators have constant
+term one. For a word of length $L$ with $j$ pairs,
+the parameters sum to $m$. Positive compositions of $m$ into $j$
+parts are specified by choosing $j-1$ cut positions among $m-1$.
+This proves the count, including the stated impossibility cases.
+\end{proof}
+
+For $p=q=0$, setting $z=x^2$ in the sum series gives the refinement
+\begin{equation}\label{eq:base}
+ \frac{ub(b-1)z(1-z)}
+ {(1-bz)(1-(1+u)z)(1-(1+u)b^2z)}.
+\end{equation}
+Taking $b=2,u=1$ recovers \eqref{eq:series}.
+
+\begin{corollary}\label{cor:offset}
+Let $S_+(x)$ and $S_-(x)$ be the generating functions of the sums of
+the length-$L$ rows of OEIS A387269 and A387270, respectively, with
+coefficient variable $x^L$. Put
+\[
+ D(x)=(1-2x^2)(1-x^2-x^3)(1-4x^2-8x^3).
+\]
+Then
+\[
+ S_+(x)=\frac{4x^3(1-x^2)}{D(x)},\qquad
+ S_-(x)=\frac{2x^3(3-4x^2)(1-x^2)}{D(x)}.
+\]
+Their common length-count series, including the empty word, is
+$(1-x^2)/(1-x^2-x^3)$.
+\end{corollary}
+
+\begin{proof}
+The Name fields of A387269 and A387270 \cite{plus,minus} specify
+$(b,p,q)=(2,0,1)$ and $(2,1,0)$, respectively. Substitute these
+parameters and $u=1$ into \eqref{eq:general}. For both,
+$B(x)=x^3/(1-x^2)$. The value series are respectively
+$8x^3/(1-4x^2)-4x^3/(1-2x^2)$ and
+$8x^3/(1-4x^2)-2x^3/(1-2x^2)$.
+Cancelling the common factors gives the displayed formulas.
+\end{proof}
+
+The count agrees with the composition description in the Comments
+field of A387270. The termwise bitwise-AND identity in A387269 also
+follows from the paired representation. Write $t_+(r)$ and $t_-(r)$
+for the $r$th terms of A387269 and A387270, respectively, in increasing
+order starting at $r=1$. For each block $1^{k+1}0^k$,
+AND with the word shifted one bit to the left clears the last one of
+its one run and leaves all other ones unchanged. This gives
+$1^k0^{k+1}$, preserving length. The map is bijective by the common
+parameter lists. Within a fixed length, two distinct lists are
+ordered by the first differing parameter. The longer one run gives
+the larger word. Thus the map preserves numeric order across and
+within lengths, proving $t_+(r)=t_-(r)\mathbin{\&}(2t_-(r))$ for
+every $r\ge1$, where $\&$ denotes bitwise AND.
+
+\paragraph{Verification scope.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/5e018914728cd616ad34c76bece23221af5c7df4/D5/S1/Digit/EqualBinaryRunBridge.lean}{\texttt{EqualBinaryRunBridge.lean}},
+\texttt{full\_claim} proves the three initial values and the recurrence for
+the literal distinct-integer sum for all $n\ge4$. The count follows from
+\texttt{row\_eq\_image}, injectivity on the positive compositions, and
+\texttt{parts\_card}. The generating function and closed form are proved
+above. Equation \eqref{eq:firstorder}, Theorem~\ref{thm:general},
+\eqref{eq:base} and Corollary~\ref{cor:offset} follow from the written
+arguments. The accompanying finite checks compare counts and sums
+with direct digit enumeration and the listed A386705 terms.
+
+\begin{thebibliography}{9}
+\bibitem{a386705} P. Xausa, OEIS entry A386705, 28 August 2025,
+Name and Formula fields, version 16 (3 September 2025).
+\url{https://oeis.org/A386705/internal}.
+\bibitem{a166751} L. Quet, OEIS entry A166751, 21 October 2009,
+Comments and Example fields.
+\url{https://oeis.org/A166751/internal}.
+\bibitem{machine} Sequence Machine, A386705, formula list,
+accessed 17 December 2026. \url{https://sequencedb.net/s/A386705}.
+\bibitem{a206374} B. Clardy, OEIS entry A206374, 7 February 2012, Name field.
+\url{https://oeis.org/A206374/internal}.
+\bibitem{plus} A. C. Saygili, OEIS entry A387269, Name, Comments and Formula fields,
+revision 91 (27 April 2026). \url{https://oeis.org/A387269/internal}.
+\bibitem{minus} A. C. Saygili, OEIS entry A387270, Name and Comments fields,
+revision 36 (10 September 2025). \url{https://oeis.org/A387270/internal}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

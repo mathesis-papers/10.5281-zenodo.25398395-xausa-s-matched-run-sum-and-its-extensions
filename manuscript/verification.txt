@@ -1,0 +1,4 @@
+Direct enumeration of positive even 2n-bit integers: counts and sums match for 1 <= n <= 10.
+OEIS A386705: closed form matches n=1..22; recurrence matches n=4..22.
+General count and sum series match digit enumeration in bases 2, 3, 4 through lengths 14, 9, 7, respectively, for five offset pairs.
+Unequal-run rational row-sum series agree through length 32; the first-order recurrence agrees through n=22.
